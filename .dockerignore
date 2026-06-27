@@ -1,0 +1,11 @@
+.git
+.github
+.idea
+.omx
+**/node_modules
+**/.next
+**/.gocache
+**/*.exe
+**/__pycache__
+**/.pytest_cache
+.env

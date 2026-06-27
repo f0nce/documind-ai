@@ -1,0 +1,20 @@
+openapi: 3.0.0
+info:
+  title: DocuMind AI API
+  version: 0.1.0
+paths:
+  /api/auth/register:
+    post:
+      summary: Register user
+  /api/auth/login:
+    post:
+      summary: Login user
+  /api/documents/upload:
+    post:
+      summary: Upload a PDF, DOCX, or TXT file
+  /api/documents/{id}/chat:
+    post:
+      summary: Ask a local RAG question about one document
+  /api/search:
+    post:
+      summary: Semantic search across indexed document chunks

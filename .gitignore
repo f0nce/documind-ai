@@ -1,0 +1,67 @@
+# Environment
+.env
+.env.*
+!.env.example
+
+# Dependencies
+node_modules/
+frontend/node_modules/
+
+# Next.js
+.next/
+frontend/.next/
+out/
+frontend/out/
+
+# Go
+*.exe
+*.test
+*.out
+.gocache/
+coverage.out
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+.env/
+ai-worker/__pycache__/
+ai-worker/app/**/__pycache__/
+
+# Docker / local data
+postgres_data/
+minio_data/
+ollama_data/
+nats_data/
+
+# IDE
+.idea/
+.vscode/
+.omx/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Build artifacts
+dist/
+build/
+tmp/
+temp/
+
+# Local generated files
+internship_report_render_check/
+docx_render_check/
