@@ -8,6 +8,7 @@ import (
 	"net/http"
 	"path/filepath"
 	"strings"
+	"time"
 
 	"documind-ai/backend/internal/authorization"
 	"documind-ai/backend/internal/common"
@@ -101,10 +102,14 @@ func (h Handler) List(w http.ResponseWriter, r *http.Request) {
 	defer rows.Close()
 	items := []map[string]any{}
 	for rows.Next() {
-		var id, title, fileName, fileType, status, summary, created string
+		var id, title, fileName, fileType, status, summary string
+		var created time.Time
 		var size int64
 		var tags []string
-		_ = rows.Scan(&id, &title, &fileName, &fileType, &size, &status, &summary, &tags, &created)
+		if err := rows.Scan(&id, &title, &fileName, &fileType, &size, &status, &summary, &tags, &created); err != nil {
+			common.Error(w, 500, err.Error())
+			return
+		}
 		items = append(items, map[string]any{"id": id, "title": title, "file_name": fileName, "file_type": fileType, "file_size": size, "status": status, "summary": summary, "tags": tags, "created_at": created})
 	}
 	common.JSON(w, 200, items)
@@ -113,7 +118,8 @@ func (h Handler) List(w http.ResponseWriter, r *http.Request) {
 func (h Handler) Get(w http.ResponseWriter, r *http.Request) {
 	var doc = map[string]any{}
 	row := h.DB.QueryRow(r.Context(), `SELECT d.id,d.title,d.file_name,d.file_type,d.file_size,d.status,COALESCE(d.summary,''),COALESCE(d.extracted_text,''),d.tags,d.created_at,d.updated_at FROM documents d JOIN workspace_members wm ON wm.workspace_id=d.workspace_id WHERE d.id=$1 AND wm.user_id=$2`, chi.URLParam(r, "id"), middleware.UserID(r))
-	var id, title, fileName, fileType, status, summary, extracted, created, updated string
+	var id, title, fileName, fileType, status, summary, extracted string
+	var created, updated time.Time
 	var size int64
 	var tags []string
 	if err := row.Scan(&id, &title, &fileName, &fileType, &size, &status, &summary, &extracted, &tags, &created, &updated); err != nil {

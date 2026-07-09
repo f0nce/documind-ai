@@ -1,5 +1,6 @@
 import nats
 import asyncio
+from nats.js.api import ConsumerConfig
 from app.config import settings
 from app.processor import DocumentProcessor
 
@@ -42,7 +43,7 @@ async def start_consumer(processor: DocumentProcessor) -> None:
         durable="documind-ai-worker",
         cb=handler,
         manual_ack=True,
-        ack_wait=300,
+        config=ConsumerConfig(ack_wait=300),
     )
 
 

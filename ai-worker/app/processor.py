@@ -33,7 +33,7 @@ class DocumentProcessor:
             async with db.pool.acquire() as conn:
                 await conn.execute("UPDATE documents SET status='failed', updated_at=now() WHERE id=$1", document_id)
                 await conn.execute(
-                    "INSERT INTO activity_logs(workspace_id,user_id,action,metadata) VALUES($1,$2,'document.failed',jsonb_build_object('error',$3))",
+                    "INSERT INTO activity_logs(workspace_id,user_id,action,metadata) VALUES($1,$2,'document.failed',jsonb_build_object('error',$3::text))",
                     event.get("workspace_id"),
                     event.get("user_id"),
                     str(exc),
@@ -77,7 +77,7 @@ class DocumentProcessor:
                     document_id,
                 )
                 await conn.execute(
-                    "INSERT INTO activity_logs(workspace_id,user_id,action,metadata) VALUES($1,$2,'document.indexed',jsonb_build_object('document_id',$3))",
+                    "INSERT INTO activity_logs(workspace_id,user_id,action,metadata) VALUES($1,$2,'document.indexed',jsonb_build_object('document_id',$3::text))",
                     event.get("workspace_id"),
                     event.get("user_id"),
                     document_id,

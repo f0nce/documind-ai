@@ -75,11 +75,17 @@ func (h Handler) Messages(w http.ResponseWriter, r *http.Request) {
 	defer rows.Close()
 	items := []map[string]any{}
 	for rows.Next() {
-		var role, content, created string
+		var role, content string
+		var created time.Time
 		var rawSources []byte
 		sources := []map[string]any{}
-		_ = rows.Scan(&role, &content, &rawSources, &created)
-		_ = json.Unmarshal(rawSources, &sources)
+		if err := rows.Scan(&role, &content, &rawSources, &created); err != nil {
+			common.Error(w, 500, err.Error())
+			return
+		}
+		if len(rawSources) > 0 {
+			_ = json.Unmarshal(rawSources, &sources)
+		}
 		items = append(items, map[string]any{"role": role, "content": content, "sources": sources, "created_at": created})
 	}
 	common.JSON(w, 200, items)

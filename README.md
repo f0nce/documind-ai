@@ -1,4 +1,4 @@
-# DocuMind AI — Full-Stack AI Document Workflow Platform
+docker compose up --build# DocuMind AI — Full-Stack AI Document Workflow Platform
 
 DocuMind AI is a full-stack AI-powered document workflow platform built with Next.js, Go, Python FastAPI, PostgreSQL, pgvector, Redis, NATS, and Docker. It allows users to upload documents, process them asynchronously, generate AI summaries, chat with documents using RAG, and search across their knowledge base.
 

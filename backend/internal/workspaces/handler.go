@@ -49,7 +49,7 @@ func (h Handler) Invite(w http.ResponseWriter, r *http.Request) {
 		common.Error(w, 500, err.Error())
 		return
 	}
-	_, _ = h.DB.Exec(r.Context(), `INSERT INTO activity_logs(workspace_id,user_id,action,metadata) VALUES($1,$2,'workspace.member_added',jsonb_build_object('member_user_id',$3,'role',$4))`, workspaceID, middleware.UserID(r), userID, req.Role)
+	_, _ = h.DB.Exec(r.Context(), `INSERT INTO activity_logs(workspace_id,user_id,action,metadata) VALUES($1,$2,'workspace.member_added',jsonb_build_object('member_user_id',$3::text,'role',$4::text))`, workspaceID, middleware.UserID(r), userID, req.Role)
 	common.JSON(w, http.StatusCreated, map[string]string{"status": "member added"})
 }
 
@@ -74,7 +74,9 @@ func (h Handler) Create(w http.ResponseWriter, r *http.Request) {
 		_, err = tx.Exec(r.Context(), `INSERT INTO workspace_members(workspace_id,user_id,role) VALUES($1,$2,'owner')`, id, userID)
 	}
 	if err == nil {
-		_, _ = tx.Exec(r.Context(), `INSERT INTO activity_logs(workspace_id,user_id,action,metadata) VALUES($1,$2,'workspace.created',jsonb_build_object('name',$3))`, id, userID, req.Name)
+		_, err = tx.Exec(r.Context(), `INSERT INTO activity_logs(workspace_id,user_id,action,metadata) VALUES($1,$2,'workspace.created',jsonb_build_object('name',$3::text))`, id, userID, req.Name)
+	}
+	if err == nil {
 		err = tx.Commit(r.Context())
 	}
 	if err != nil {
